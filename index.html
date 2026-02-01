@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>SCARICA SF</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://i.postimg.cc/xCdtq479/grok-image-uqkp1v.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            user-select: none;
+            height: 100vh;
+            max-height: -webkit-fill-available;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            width: 100%;
+            padding: 5px 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            margin-bottom: 5px;
+            border: 2px solid #00eeff;
+            box-shadow: 0 0 15px rgba(0, 238, 255, 0.5);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 3px;
+            text-shadow: 0 0 10px #00eeff, 0 0 20px #00eeff;
+            color: #00eeff;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            color: #00eeff;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid #00aaff;
+        }
+        
+        .info-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .info-box span {
+            font-weight: bold;
+            color: #00eeff;
+            font-size: 1.4rem;
+            text-shadow: 0 0 5px #00eeff;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 8px;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            flex: 1;
+            min-height: 0;
+        }
+        
+        .toilet-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .toilet {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+            position: relative;
+            z-index: 1;
+        }
+        
+        .mole {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.1s, opacity 0.1s;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .mole.good-1, .mole.good-2, .mole.good-3, 
+        .mole.good-4, .mole.good-5, .mole.good-6, 
+        .mole.good-7, .mole.good-8 {
+            width: 60%;
+            height: 60%;
+            bottom: 18%;
+            font-size: 0.9rem;
+        }
+        
+        .mole.bonus { 
+            width: 75%;
+            height: 75%;
+            bottom: 15%;
+        }
+        
+        .mole.malus, .mole.death {
+            width: 60%;
+            height: 60%;
+            bottom: 18%;
+            font-size: 0.9rem;
+        }
+        
+        .mole.good-1 { 
+            background-image: url('https://i.postimg.cc/Czz3q1tm/Screenshot-2026-01-15-03-24-23-42-965bbf4d18d205f782c6b8409c5773-1768871524634.jpg');
+        }
+        .mole.good-2 { 
+            background-image: url('https://i.postimg.cc/QHH2TtPk/Screenshot-2026-01-15-03-24-27-02-965bbf4d18d205f782c6b8409c5773-1768871401691.jpg');
+        }
+        .mole.good-3 { 
+            background-image: url('https://i.postimg.cc/w77CmvPw/Screenshot-2026-01-15-03-24-31-68-965bbf4d18d205f782c6b8409c5773-1768871314365.jpg');
+        }
+        .mole.good-4 { 
+            background-image: url('https://i.postimg.cc/qzzP3RYw/Screenshot-2026-01-15-03-24-34-90-965bbf4d18d205f782c6b8409c5773-1768871100135.jpg');
+        }
+        .mole.good-5 { 
+            background-image: url('https://i.postimg.cc/nCCyDz5d/Screenshot-2026-01-15-03-24-54-54-965bbf4d18d205f782c6b8409c5773-1768870983540.jpg');
+        }
+        .mole.good-6 { 
+            background-image: url('https://i.postimg.cc/BXXrK6y7/Screenshot-2026-01-15-03-24-59-61-965bbf4d18d205f782c6b8409c5773-1768870849886.jpg');
+        }
+        .mole.good-7 { 
+            background-image: url('https://i.postimg.cc/N553HMV6/Screenshot-2026-01-20-05-28-11-66-6012fa4d4ddec268fc5c7112cbb265-1768883502756.jpg');
+        }
+        .mole.good-8 { 
+            background-image: url('https://i.postimg.cc/TppzDwS7/screenshot-pic.jpg');
+        }
+        
+        .mole.bonus { 
+            background-image: url('https://i.postimg.cc/gc1bFVXF/photo-1769738507695.png');
+        }
+        
+        .mole.malus { 
+            background-image: url('https://i.postimg.cc/C1msWNd6/Screenshot-2026-01-15-03-24-40-40-965bbf4d18d205f782c6b8409c5773-1768865954954.jpg');
+        }
+        
+        .mole.death { 
+            background-image: url('https://i.postimg.cc/C1msWNd6/Screenshot-2026-01-15-03-24-40-40-965bbf4d18d205f782c6b8409c5773-1768865954954.jpg');
+            border: 3px solid #ff0000;
+            box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            animation: pulse 1s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; }
+            to   { box-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000; }
+        }
+        
+        .mole.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .mole.hit {
+            transform: translateX(-50%) scale(0.85);
+            opacity: 0.8;
+            filter: brightness(1.3);
+        }
+        
+        .mole-points {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #00eeff;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            z-index: 3;
+            border: 2px solid #00eeff;
+            text-shadow: 0 0 3px #00eeff;
+        }
+        
+        .death-icon {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            font-size: 1.5rem;
+            z-index: 4;
+            text-shadow: 0 0 10px #ff0000;
+            animation: spin 2s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            padding: 10px 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            margin-top: 5px;
+            backdrop-filter: blur(5px);
+            border: 1px solid #00aaff;
+        }
+        
+        .btn {
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            min-width: 120px;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .start-btn {
+            background: linear-gradient(to right, rgba(0, 170, 255, 0.9), rgba(0, 100, 200, 0.9));
+            border: 2px solid #00aaff;
+            box-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(to right, rgba(255, 0, 100, 0.9), rgba(200, 0, 80, 0.9));
+            border: 2px solid #ff0064;
+            box-shadow: 0 0 10px rgba(255, 0, 100, 0.5);
+        }
+        
+        .paytable-btn {
+            background: linear-gradient(to right, rgba(100, 0, 255, 0.9), rgba(80, 0, 200, 0.9));
+            border: 2px solid #6400ff;
+            box-shadow: 0 0 10px rgba(100, 0, 255, 0.5);
+            min-width: 60px;
+            padding: 14px;
+        }
+        
+        .instructions {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 12px;
+            border-radius: 12px;
+            width: 100%;
+            text-align: center;
+            line-height: 1.4;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+            margin-top: 5px;
+            max-height: 80px;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 238, 255, 0.5);
+        }
+        
+        .instructions i {
+            color: #00eeff;
+            margin-right: 5px;
+        }
+        
+        .paytable-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            text-align: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .paytable-content {
+            background: linear-gradient(135deg, rgba(0, 20, 40, 0.95), rgba(0, 40, 80, 0.95));
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+            border: 3px solid rgba(0, 238, 255, 0.5);
+            backdrop-filter: blur(5px);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .paytable-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #00eeff;
+            text-shadow: 0 0 10px #00eeff;
+            font-weight: bold;
+        }
+        
+        .paytable-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .paytable-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 5px solid;
+            border-left-color: #00eeff;
+        }
+        
+        .paytable-mole {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .mole-sample {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .mole-sample.bonus {
+            background-image: url('https://i.postimg.cc/gc1bFVXF/photo-1769738507695.png');
+            width: 50px;
+            height: 50px;
+        }
+        
+        .mole-sample.death {
+            background-image: url('https://i.postimg.cc/C1msWNd6/Screenshot-2026-01-15-03-24-40-40-965bbf4d18d205f782c6b8409c5773-1768865954954.jpg');
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 10px #ff0000;
+        }
+        
+        .paytable-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #00eeff;
+            text-shadow: 0 0 5px #00eeff;
+        }
+        
+        .paytable-close {
+            background: linear-gradient(to right, #00aaff, #0088cc);
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            border: 2px solid rgba(0, 238, 255, 0.3);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-over {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-align: center;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .game-over-content {
+            background: linear-gradient(135deg, rgba(0, 20, 40, 0.9), rgba(0, 40, 80, 0.9));
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 320px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 3px solid rgba(0, 238, 255, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .game-over h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #00eeff;
+            text-shadow: 0 0 10px #00eeff;
+        }
+        
+        .game-over p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #00eeff;
+        }
+        
+        .final-score {
+            font-size: 2.5rem;
+            color: #00eeff;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 0 0 10px #00eeff;
+        }
+        
+        .game-message {
+            font-size: 1.5rem;
+            color: #00eeff;
+            font-weight: bold;
+            margin: 15px 0;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 0 0 5px #00eeff;
+        }
+        
+        .close-btn {
+            background: linear-gradient(to right, #00aaff, #0088cc);
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            border: 2px solid rgba(0, 238, 255, 0.3);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .difficulty {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 5px 0;
+            flex-wrap: wrap;
+        }
+        
+        .diff-btn {
+            padding: 8px 15px;
+            background-color: rgba(0, 170, 255, 0.15);
+            border: 2px solid rgba(0, 170, 255, 0.3);
+            border-radius: 50px;
+            color: #00eeff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .diff-btn.active {
+            background-color: rgba(0, 238, 255, 0.9);
+            color: #001122;
+            border-color: #00eeff;
+            text-shadow: 0 0 5px #00eeff;
+            box-shadow: 0 0 10px #00eeff;
+        }
+        
+        .time-effect {
+            position: fixed;
+            font-size: 2rem;
+            font-weight: bold;
+            z-index: 1000;
+            pointer-events: none;
+            animation: floatUp 1.5s ease-out forwards;
+            text-shadow: 0 0 5px #00eeff;
+            color: #00eeff;
+        }
+        
+        .death-effect {
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000;
+            font-size: 2.5rem;
+        }
+        
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-80px); }
+        }
+        
+        .instructions::-webkit-scrollbar,
+        .paytable-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .instructions::-webkit-scrollbar-track,
+        .paytable-content::-webkit-scrollbar-track {
+            background: rgba(0, 238, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .instructions::-webkit-scrollbar-thumb,
+        .paytable-content::-webkit-scrollbar-thumb {
+            background: #00eeff;
+            border-radius: 10px;
+        }
+        
+        @media (max-height: 600px) {
+            .game-board { max-width: 280px; grid-gap: 6px; }
+            .controls { padding: 8px 0; }
+            .btn { padding: 12px 16px; font-size: 1rem; min-width: 110px; }
+            .paytable-btn { min-width: 50px; padding: 12px; }
+            .instructions { font-size: 0.8rem; padding: 10px; max-height: 70px; }
+            h1 { font-size: 1.6rem; }
+            .paytable-content { padding: 20px; }
+            .paytable-content h2 { font-size: 1.7rem; }
+            .mole.good-1, .mole.good-2, .mole.good-3, .mole.good-4, .mole.good-5, .mole.good-6, .mole.good-7, .mole.good-8, .mole.malus, .mole.death { width: 55%; height: 55%; bottom: 20%; }
+            .mole.bonus { width: 70%; height: 70%; bottom: 17%; }
+        }
+        
+        @media (max-width: 600px) and (orientation: landscape) {
+            .container { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; }
+            header { width: 100%; order: 1; }
+            .game-info { order: 2; width: 48%; }
+            .difficulty { order: 3; width: 48%; }
+            .game-board { order: 4; max-width: 45vh; grid-gap: 6px; }
+            .controls { order: 5; width: 100%; margin-top: 5px; }
+            .instructions { order: 6; max-height: 60px; font-size: 0.8rem; }
+            .mole.good-1, .mole.good-2, .mole.good-3, .mole.good-4, .mole.good-5, .mole.good-6, .mole.good-7, .mole.good-8, .mole.malus, .mole.death { bottom: 22%; }
+            .mole.bonus { bottom: 19%; }
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px #00eeff, 0 0 10px #00eeff, 0 0 15px #00eeff;
+        }
+
+        #audio-unlock {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #audio-unlock button {
+            padding: 20px 40px;
+            background: #00eeff;
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="audio-unlock">
+        <button>TOCCA QUI PER ATTIVARE SUONI E GIOCO</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="neon-text">SCARICA SF</h1>
+            <p class="subtitle">Scarica le talpe dai water!</p>
+        </header>
+        
+        <div class="game-info">
+            <div class="info-box">
+                <div>PUNTI</div>
+                <span id="score">0</span>
+            </div>
+            <div class="info-box">
+                <div>TEMPO</div>
+                <span id="time">30</span>
+            </div>
+            <div class="info-box">
+                <div>RECORD</div>
+                <span id="high-score">0</span>
+            </div>
+        </div>
+        
+        <div class="difficulty">
+            <div class="diff-btn active" data-difficulty="easy">Facile</div>
+            <div class="diff-btn" data-difficulty="medium">Medio</div>
+            <div class="diff-btn" data-difficulty="hard">Difficile</div>
+        </div>
+        
+        <div class="game-board" id="game-board"></div>
+        
+        <div class="controls">
+            <button class="btn start-btn" id="start-btn">
+                <i class="fas fa-play"></i> Inizia
+            </button>
+            <button class="btn paytable-btn" id="paytable-btn" title="Paytable">
+                <i class="fas fa-coins"></i>
+            </button>
+            <button class="btn reset-btn" id="reset-btn">
+                <i class="fas fa-redo"></i> Reset
+            </button>
+        </div>
+        
+        <div class="instructions">
+            <p><i class="fas fa-hand-pointer"></i> Tocca le talpe per scaricarle!</p>
+            <p><i class="fas fa-skull-crossbones"></i> Attenzione alla Talpa della Morte!</p>
+            <p><i class="fas fa-info-circle"></i> Premi <i class="fas fa-coins"></i> per vedere i punteggi</p>
+        </div>
+    </div>
+    
+    <div class="paytable-screen" id="paytable-screen">
+        <div class="paytable-content">
+            <h2 class="neon-text">Valori Talpe</h2>
+            <div class="paytable-list" id="paytable-list"></div>
+            <button class="paytable-close" id="paytable-close">Torna al Gioco</button>
+        </div>
+    </div>
+    
+    <div class="game-over" id="game-over">
+        <div class="game-over-content">
+            <h2 class="neon-text">Game Over!</h2>
+            <p>Il tuo punteggio:</p>
+            <div class="final-score neon-text" id="final-score">0</div>
+            <div class="game-message" id="game-message"></div>
+            <button class="close-btn" id="close-btn">Gioca di nuovo</button>
+        </div>
+    </div>
+
+    <!-- Audio elements con la tua musica da Whyp.it -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://whyp.it/tracks/334325/16-the-mamushka?token=K1pxo" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-hit" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-cartoon-quick-whip-pull-out-2109.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-bonus" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-2164.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-malus" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="sfx-death" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-retro-game-over-213.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Elementi del DOM
+        const gameBoard = document.getElementById('game-board');
+        const scoreElement = document.getElementById('score');
+        const timeElement = document.getElementById('time');
+        const highScoreElement = document.getElementById('high-score');
+        const startBtn = document.getElementById('start-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const paytableBtn = document.getElementById('paytable-btn');
+        const paytableScreen = document.getElementById('paytable-screen');
+        const paytableList = document.getElementById('paytable-list');
+        const paytableCloseBtn = document.getElementById('paytable-close');
+        const gameOverScreen = document.getElementById('game-over');
+        const finalScoreElement = document.getElementById('final-score');
+        const gameMessageElement = document.getElementById('game-message');
+        const closeBtn = document.getElementById('close-btn');
+        const diffBtns = document.querySelectorAll('.diff-btn');
+        
+        // Variabili di gioco
+        let score = 0;
+        let timeLeft = 30;
+        let highScore = localStorage.getItem('scaricaSFHighScore') || 0;
+        let gameActive = false;
+        let gameTimer;
+        let activeMoles = [];
+        let moleIntervals = [];
+        let difficulty = 'easy';
+        
+        // Audio
+        const bgMusic = document.getElementById('bg-music');
+        const sfxHit   = document.getElementById('sfx-hit');
+        const sfxBonus = document.getElementById('sfx-bonus');
+        const sfxMalus = document.getElementById('sfx-malus');
+        const sfxDeath = document.getElementById('sfx-death');
+        
+        bgMusic.volume = 0.25;
+        sfxHit.volume   = 0.7;
+        sfxBonus.volume = 0.8;
+        sfxMalus.volume = 0.7;
+        sfxDeath.volume = 0.9;
+
+        // Sblocco audio su mobile
+        document.getElementById('audio-unlock').addEventListener('click', () => {
+            bgMusic.play().catch(() => console.log("Primo play ok"));
+            document.getElementById('audio-unlock').style.display = 'none';
+        });
+        
+        // Messaggi personalizzati
+        const scoreMessages = [
+            { min: 0, max: 999, message: "Si na minchia minata 🤦🏻" },
+            { min: 1000, max: 1999, message: "Avanti ca cià puoi fari sforziti 💪🏻" },
+            { min: 2000, max: 2999, message: "Oh accussì va miegghiu ✌🏻" },
+            { min: 3000, max: 3999, message: "Meeeee di lusso 👍🏻" },
+            { min: 4000, max: 4999, message: "Sta minchia ora sé 👏🏻" },
+            { min: 5000, max: Infinity, message: "Addivintasti masciu 🧨" }
+        ];
+        
+        const goodMoles = [
+            { type: 'good-1', points: 100, name: 'Talpa 1', image: 'https://i.postimg.cc/Czz3q1tm/Screenshot-2026-01-15-03-24-23-42-965bbf4d18d205f782c6b8409c5773-1768871524634.jpg' },
+            { type: 'good-2', points: 150, name: 'Talpa 2', image: 'https://i.postimg.cc/QHH2TtPk/Screenshot-2026-01-15-03-24-27-02-965bbf4d18d205f782c6b8409c5773-1768871401691.jpg' },
+            { type: 'good-3', points: 200, name: 'Talpa 3', image: 'https://i.postimg.cc/w77CmvPw/Screenshot-2026-01-15-03-24-31-68-965bbf4d18d205f782c6b8409c5773-1768871314365.jpg' },
+            { type: 'good-4', points: 250, name: 'Talpa 4', image: 'https://i.postimg.cc/qzzP3RYw/Screenshot-2026-01-15-03-24-34-90-965bbf4d18d205f782c6b8409c5773-1768871100135.jpg' },
+            { type: 'good-5', points: 300, name: 'Talpa 5', image: 'https://i.postimg.cc/nCCyDz5d/Screenshot-2026-01-15-03-24-54-54-965bbf4d18d205f782c6b8409c5773-1768870983540.jpg' },
+            { type: 'good-6', points: 350, name: 'Talpa 6', image: 'https://i.postimg.cc/BXXrK6y7/Screenshot-2026-01-15-03-24-59-61-965bbf4d18d205f782c6b8409c5773-1768870849886.jpg' },
+            { type: 'good-7', points: 400, name: 'Talpa 7', image: 'https://i.postimg.cc/N553HMV6/Screenshot-2026-01-20-05-28-11-66-6012fa4d4ddec268fc5c7112cbb265-1768883502756.jpg' },
+            { type: 'good-8', points: 500, name: 'Talpa 8', image: 'https://i.postimg.cc/TppzDwS7/screenshot-pic.jpg' }
+        ];
+        
+        const specialMoles = [
+            { type: 'bonus', points: 0, timeEffect: 10, name: 'Talpa Bonus', image: 'https://i.postimg.cc/gc1bFVXF/photo-1769738507695.png' },
+            { type: 'malus', points: 0, timeEffect: -10, name: 'Talpa Cattiva', image: 'https://i.postimg.cc/C1msWNd6/Screenshot-2026-01-15-03-24-40-40-965bbf4d18d205f782c6b8409c5773-1768865954954.jpg' },
+            { type: 'death', points: 0, timeEffect: -Infinity, name: 'Talpa della Morte', image: 'https://i.postimg.cc/C1msWNd6/Screenshot-2026-01-15-03-24-40-40-965bbf4d18d205f782c6b8409c5773-1768865954954.jpg' }
+        ];
+        
+        const toiletImageUrl = 'https://i.postimg.cc/26sYwhnN/White-Toilet-Bowl-PNG-Clip-Art-2668.png';
+        
+        const difficultySettings = {
+            easy: { minMoles: 1, maxMoles: 2, minTime: 1300, maxTime: 2000, specialChance: 0.12, specialDistribution: { bonus: 0.05, malus: 0.05, death: 0.02 }, goodMoleChances: [20, 18, 16, 14, 12, 10, 7, 3] },
+            medium: { minMoles: 1, maxMoles: 3, minTime: 1000, maxTime: 1700, specialChance: 0.15, specialDistribution: { bonus: 0.06, malus: 0.07, death: 0.02 }, goodMoleChances: [18, 16, 14, 13, 12, 11, 10, 6] },
+            hard: { minMoles: 2, maxMoles: 4, minTime: 700, maxTime: 1300, specialChance: 0.20, specialDistribution: { bonus: 0.08, malus: 0.10, death: 0.02 }, goodMoleChances: [15, 14, 13, 12, 11, 10, 9, 6] }
+        };
+        
+        function initGame() {
+            highScoreElement.textContent = highScore;
+            createPaytable();
+            createToilets();
+            
+            diffBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    diffBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    difficulty = btn.getAttribute('data-difficulty');
+                });
+            });
+            
+            startBtn.addEventListener('click', startGame);
+            resetBtn.addEventListener('click', resetGame);
+            paytableBtn.addEventListener('click', () => paytableScreen.style.display = 'flex');
+            paytableCloseBtn.addEventListener('click', () => paytableScreen.style.display = 'none');
+            closeBtn.addEventListener('click', () => {
+                gameOverScreen.style.display = 'none';
+                resetGame();
+            });
+            
+            preloadImages();
+            adjustForMobileHeight();
+            document.addEventListener('touchstart', function() {}, {passive: true});
+        }
+        
+        function preloadImages() {
+            const images = [
+                'https://i.postimg.cc/xCdtq479/grok-image-uqkp1v.jpg',
+                'https://i.postimg.cc/gc1bFVXF/photo-1769738507695.png',
+                toiletImageUrl,
+                'https://i.postimg.cc/C1msWNd6/Screenshot-2026-01-15-03-24-40-40-965bbf4d18d205f782c6b8409c5773-1768865954954.jpg'
+            ];
+            goodMoles.forEach(mole => images.push(mole.image));
+            images.forEach(src => { const img = new Image(); img.src = src; });
+        }
+        
+        function createPaytable() {
+            paytableList.innerHTML = '';
+            goodMoles.forEach(mole => {
+                const item = document.createElement('div');
+                item.className = 'paytable-item';
+                item.innerHTML = `
+                    <div class="paytable-mole">
+                        <div class="mole-sample" style="background-image:url('${mole.image}')"></div>
+                        <div>${mole.name}</div>
+                    </div>
+                    <div class="paytable-value">+${mole.points} punti</div>
+                `;
+                paytableList.appendChild(item);
+            });
+            specialMoles.forEach(mole => {
+                const item = document.createElement('div');
+                item.className = 'paytable-item';
+                let valueText = mole.type === 'bonus' ? `+${mole.timeEffect} secondi` :
+                                mole.type === 'malus' ? `${mole.timeEffect} secondi` : 'GAME OVER';
+                let colorStyle = mole.type === 'death' ? 'color:#ff0000; text-shadow:0 0 5px #ff0000;' : '';
+                item.innerHTML = `
+                    <div class="paytable-mole">
+                        <div class="mole-sample ${mole.type}" style="background-image:url('${mole.image}')"></div>
+                        <div style="${mole.type === 'death' ? 'color:#ff0000;' : ''}">${mole.name}</div>
+                    </div>
+                    <div class="paytable-value" style="${colorStyle}">${valueText}</div>
+                `;
+                paytableList.appendChild(item);
+            });
+        }
+        
+        function adjustForMobileHeight() {
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+            window.addEventListener('resize', () => {
+                const newVh = window.innerHeight * 0.01;
+                document.documentElement.style.setProperty('--vh', `${newVh}px`);
+            });
+        }
+        
+        function createToilets() {
+            gameBoard.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const toiletContainer = document.createElement('div');
+                toiletContainer.className = 'toilet-container';
+                toiletContainer.dataset.index = i;
+                
+                const toiletImg = document.createElement('img');
+                toiletImg.className = 'toilet';
+                toiletImg.src = toiletImageUrl;
+                toiletImg.alt = 'Water';
+                
+                toiletContainer.appendChild(toiletImg);
+                gameBoard.appendChild(toiletContainer);
+                
+                toiletContainer.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    if (gameActive) {
+                        const mole = toiletContainer.querySelector('.mole.visible');
+                        if (mole) whackMole(mole, toiletContainer);
+                    }
+                });
+                
+                toiletContainer.addEventListener('click', () => {
+                    if (gameActive) {
+                        const mole = toiletContainer.querySelector('.mole.visible');
+                        if (mole) whackMole(mole, toiletContainer);
+                    }
+                });
+            }
+        }
+        
+        function startGame() {
+            if (gameActive) return;
+            
+            resetGame();
+            gameActive = true;
+            startBtn.disabled = true;
+            startBtn.innerHTML = '<i class="fas fa-pause"></i> In corso';
+            
+            timeLeft = 30;
+            timeElement.textContent = timeLeft;
+            
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                timeElement.textContent = timeLeft;
+                if (timeLeft <= 0) endGame();
+            }, 1000);
+            
+            bgMusic.currentTime = 0;
+            bgMusic.play().catch(e => console.log("Musica autoplay:", e));
+            
+            startMoles();
+        }
+        
+        function startMoles() {
+            const settings = difficultySettings[difficulty];
+            
+            function spawnMoleGroup() {
+                if (!gameActive) return;
+                
+                const numMoles = Math.floor(Math.random() * (settings.maxMoles - settings.minMoles + 1)) + settings.minMoles;
+                
+                const availableToilets = Array.from(document.querySelectorAll('.toilet-container'));
+                const shuffledToilets = [...availableToilets].sort(() => Math.random() - 0.5);
+                const selectedToilets = shuffledToilets.slice(0, numMoles);
+                
+                selectedToilets.forEach(toiletContainer => {
+                    const existingMole = toiletContainer.querySelector('.mole');
+                    if (existingMole) toiletContainer.removeChild(existingMole);
+                    
+                    let moleType, moleData;
+                    if (Math.random() < settings.specialChance) {
+                        const rand = Math.random();
+                        let cumulative = 0;
+                        let selectedSpecial = 'malus';
+                        
+                        for (const [type, chance] of Object.entries(settings.specialDistribution)) {
+                            cumulative += chance;
+                            if (rand < cumulative) {
+                                selectedSpecial = type;
+                                break;
+                            }
+                        }
+                        
+                        moleData = specialMoles.find(m => m.type === selectedSpecial);
+                        moleType = selectedSpecial;
+                    } else {
+                        const randomValue = Math.random() * 100;
+                        let cumulative = 0;
+                        let selectedIndex = 0;
+                        
+                        for (let i = 0; i < settings.goodMoleChances.length; i++) {
+                            cumulative += settings.goodMoleChances[i];
+                            if (randomValue < cumulative) {
+                                selectedIndex = i;
+                                break;
+                            }
+                        }
+                        
+                        moleData = goodMoles[selectedIndex];
+                        moleType = moleData.type;
+                    }
+                    
+                    const mole = document.createElement('div');
+                    mole.className = `mole ${moleType}`;
+                    mole.dataset.type = moleType;
+                    mole.style.backgroundImage = `url('${moleData.image}')`;
+                    
+                    if (moleType.startsWith('good')) {
+                        const pointsBadge = document.createElement('div');
+                        pointsBadge.className = 'mole-points';
+                        pointsBadge.textContent = `+${moleData.points}`;
+                        mole.appendChild(pointsBadge);
+                    }
+                    
+                    if (moleType === 'death') {
+                        const deathIcon = document.createElement('div');
+                        deathIcon.className = 'death-icon';
+                        deathIcon.textContent = '💀';
+                        mole.appendChild(deathIcon);
+                    }
+                    
+                    toiletContainer.appendChild(mole);
+                    
+                    const showTime = Math.random() * (settings.maxTime - settings.minTime) + settings.minTime;
+                    
+                    setTimeout(() => {
+                        if (mole.parentNode) {
+                            mole.classList.add('visible');
+                            activeMoles.push({ mole, toiletContainer, type: moleType, data: moleData });
+                        }
+                    }, 50);
+                    
+                    setTimeout(() => {
+                        if (mole.parentNode && mole.classList.contains('visible')) {
+                            mole.classList.remove('visible');
+                            const index = activeMoles.findIndex(m => m.mole === mole);
+                            if (index > -1) activeMoles.splice(index, 1);
+                            setTimeout(() => {
+                                if (mole.parentNode) toiletContainer.removeChild(mole);
+                            }, 100);
+                        }
+                    }, showTime);
+                });
+            }
+            
+            const spawnInterval = setInterval(() => {
+                if (!gameActive) {
+                    clearInterval(spawnInterval);
+                    return;
+                }
+                spawnMoleGroup();
+            }, 700);
+            
+            moleIntervals.push(spawnInterval);
+        }
+        
+        function whackMole(mole, toiletContainer) {
+            if (!mole.classList.contains('hit')) {
+                const moleType = mole.dataset.type;
+                const moleData = activeMoles.find(m => m.mole === mole)?.data;
+                
+                mole.classList.add('hit');
+                mole.classList.remove('visible');
+                
+                if (navigator.vibrate) navigator.vibrate(30);
+                
+                if (moleType.startsWith('good')) {
+                    score += moleData.points;
+                    scoreElement.textContent = score;
+                    showTimeEffect(`+${moleData.points}`, toiletContainer, '#00eeff');
+                    sfxHit.currentTime = 0;
+                    sfxHit.play().catch(() => {});
+                } else if (moleType === 'bonus') {
+                    timeLeft += moleData.timeEffect;
+                    timeElement.textContent = timeLeft;
+                    showTimeEffect(`+${moleData.timeEffect}s`, toiletContainer, '#00eeff');
+                    sfxBonus.currentTime = 0;
+                    sfxBonus.play().catch(() => {});
+                } else if (moleType === 'malus') {
+                    if (timeLeft > 10) timeLeft += moleData.timeEffect;
+                    else timeLeft = 1;
+                    timeElement.textContent = timeLeft;
+                    showTimeEffect(`${moleData.timeEffect}s`, toiletContainer, '#ff0064');
+                    sfxMalus.currentTime = 0;
+                    sfxMalus.play().catch(() => {});
+                } else if (moleType === 'death') {
+                    showTimeEffect('GAME OVER!', toiletContainer, '#ff0000');
+                    showDeathEffect(toiletContainer);
+                    sfxDeath.currentTime = 0;
+                    sfxDeath.play().catch(() => {});
+                    bgMusic.pause();
+                    endGame();
+                    return;
+                }
+                
+                document.body.style.backgroundColor = moleType === 'bonus' ? '#00eeff' : moleType === 'malus' ? '#ff0064' : '#00aaff';
+                setTimeout(() => document.body.style.backgroundColor = '', 100);
+                
+                const index = activeMoles.findIndex(m => m.mole === mole);
+                if (index > -1) activeMoles.splice(index, 1);
+                
+                setTimeout(() => {
+                    if (mole.parentNode) toiletContainer.removeChild(mole);
+                }, 200);
+            }
+        }
+        
+        function showDeathEffect(toiletContainer) {
+            const deathOverlay = document.createElement('div');
+            deathOverlay.style.position = 'fixed';
+            deathOverlay.style.top = '0';
+            deathOverlay.style.left = '0';
+            deathOverlay.style.width = '100%';
+            deathOverlay.style.height = '100%';
+            deathOverlay.style.backgroundColor = 'rgba(255, 0, 0, 0.5)';
+            deathOverlay.style.zIndex = '999';
+            deathOverlay.style.animation = 'pulse 0.5s 3';
+            document.body.appendChild(deathOverlay);
+            
+            setTimeout(() => document.body.removeChild(deathOverlay), 1500);
+            
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
+        }
+        
+        function showTimeEffect(text, toiletContainer, color) {
+            const effect = document.createElement('div');
+            effect.className = 'time-effect';
+            if (text === 'GAME OVER!') effect.classList.add('death-effect');
+            effect.textContent = text;
+            effect.style.color = color;
+            effect.style.textShadow = `0 0 10px ${color}`;
+            
+            const rect = toiletContainer.getBoundingClientRect();
+            effect.style.left = `${rect.left + rect.width / 2}px`;
+            effect.style.top = `${rect.top}px`;
+            
+            document.body.appendChild(effect);
+            
+            setTimeout(() => document.body.removeChild(effect), 1500);
+        }
+        
+        function getScoreMessage(score) {
+            for (const msg of scoreMessages) {
+                if (score >= msg.min && score <= msg.max) return msg.message;
+            }
+            return scoreMessages[0].message;
+        }
+        
+        function endGame() {
+            gameActive = false;
+            clearInterval(gameTimer);
+            moleIntervals.forEach(interval => clearInterval(interval));
+            moleIntervals = [];
+            activeMoles.forEach(({ mole, toiletContainer }) => {
+                if (mole.parentNode) {
+                    mole.classList.remove('visible');
+                    setTimeout(() => {
+                        if (mole.parentNode) toiletContainer.removeChild(mole);
+                    }, 100);
+                }
+            });
+            activeMoles = [];
+            
+            startBtn.disabled = false;
+            startBtn.innerHTML = '<i class="fas fa-play"></i> Inizia';
+            
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('scaricaSFHighScore', highScore);
+                highScoreElement.textContent = highScore;
+            }
+            
+            finalScoreElement.textContent = score;
+            gameMessageElement.textContent = getScoreMessage(score);
+            gameOverScreen.style.display = 'flex';
+            
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+        }
+        
+        function resetGame() {
+            gameActive = false;
+            clearInterval(gameTimer);
+            moleIntervals.forEach(interval => clearInterval(interval));
+            moleIntervals = [];
+            activeMoles.forEach(({ mole, toiletContainer }) => {
+                if (mole.parentNode) toiletContainer.removeChild(mole);
+            });
+            activeMoles = [];
+            document.querySelectorAll('.mole').forEach(mole => {
+                if (mole.parentNode) mole.parentNode.removeChild(mole);
+            });
+            
+            score = 0;
+            timeLeft = 30;
+            scoreElement.textContent = score;
+            timeElement.textContent = timeLeft;
+            
+            startBtn.disabled = false;
+            startBtn.innerHTML = '<i class="fas fa-play"></i> Inizia';
+            
+            gameOverScreen.style.display = 'none';
+            paytableScreen.style.display = 'none';
+            
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+        }
+        
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
